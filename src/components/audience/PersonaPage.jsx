@@ -1,10 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import copy from "../../experiences.js";
 import T from "../../i18n.js";
 import { PHONE } from "../../links.js";
 
 import { AboutSection } from "./sections/AboutSection.jsx";
 import { AppSection } from "./sections/AppSection.jsx";
+import { ContactFormModal } from "./shared/ContactForm.jsx";
 import { CtaSection } from "./sections/CtaSection.jsx";
 import { HeroSection } from "./sections/HeroSection.jsx";
 import { HowSection } from "./sections/HowSection.jsx";
@@ -25,6 +26,7 @@ export function PersonaPage({ lang, index, onChoose, onLanguageChange }) {
   const audienceSource = { ...source, ...role };
   const phone = PHONE;
   const TEL = "tel:" + phone.replace(/\s/g, "");
+  const [contactOpen, setContactOpen] = useState(false);
 
   const bar = useRef();
   const head = useRef();
@@ -118,12 +120,20 @@ export function PersonaPage({ lang, index, onChoose, onLanguageChange }) {
         {/* ── APP SECTION ── */}
         <AppSection source={audienceSource} />
 
-        {/* ── PRICING ── */}
-        <PricingSection source={source} />
-
-        {/* ── CTA ── */}
-        <CtaSection role={role} t={t} tel={TEL} />
+        {index === 0 ? (
+          <>
+            <CtaSection role={role} t={t} tel={TEL} isCommunity onContact={() => setContactOpen(true)} />
+            <PricingSection source={source} isCommunity contactCopy={t.contactForm} />
+          </>
+        ) : (
+          <>
+            <PricingSection source={source} contactCopy={t.contactForm} />
+            <CtaSection role={role} t={t} tel={TEL} onContact={() => setContactOpen(true)} />
+          </>
+        )}
       </main>
+
+      {contactOpen && <ContactFormModal copy={t.contactForm} onClose={() => setContactOpen(false)} />}
 
       {/* footer */}
       <PersonaFooter source={source} isCommunity={index === 0} />

@@ -98,7 +98,7 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
             ))}
           </div>
         </div>
-        <a className="btn sm hide-m" href="/auth-preview">
+        <a className="btn sm hide-m" href="https://portal.arendnik.com/">
           {source.login}
         </a>
         <button
@@ -128,7 +128,7 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
         >
           <span aria-hidden="true">←</span> {t.changeRole}
         </button>
-        <a href="/auth-preview" onClick={() => setOpen(false)}>
+        <a href="https://portal.arendnik.com/" onClick={() => setOpen(false)}>
           {source.login}
         </a>
       </div>

@@ -112,7 +112,7 @@ export function Welcome({ lang, onChoose, onLanguageChange }) {
         </a>
         <div className="wm-top-right">
           <LanguageControl lang={lang} onLanguageChange={onLanguageChange} />
-          <a className="wm-login" href="/auth-preview">
+          <a className="wm-login" href="https://portal.arendnik.com/">
             {copy[lang].login || tr("Մուտք", "Войти", "Log in")}
           </a>
         </div>
