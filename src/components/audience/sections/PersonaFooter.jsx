@@ -1,4 +1,6 @@
+import logo from "../../../assets/arendnik.png";
 import { BrandText } from "../shared/BrandText.jsx";
+import { GranatCredit } from "../shared/GranatCredit.jsx";
 import { LEGAL_LINKS } from "../../../links.js";
 
 const ANCHORS = ["", "about", "why", "tools", "how", "tenants", "app", "pricing"];
@@ -8,7 +10,7 @@ export function PersonaFooter({ source, isCommunity, lang }) {
     <footer className="ft">
       <div className="w">
         <a href="#top" className="logo">
-          Arendnik
+          <img src={logo} alt="Arendnik" />
         </a>
         <nav>
           {[1, 2, 3, 4, 5, 6, 7].filter((i) => !(isCommunity && i === 1)).map((i) => (
@@ -23,6 +25,7 @@ export function PersonaFooter({ source, isCommunity, lang }) {
           ))}
         </nav>
         <small>© <BrandText>Arendnik</BrandText></small>
+        <GranatCredit lang={lang} />
       </div>
     </footer>
   );

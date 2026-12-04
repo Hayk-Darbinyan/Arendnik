@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from "react";
+import logo from "./assets/arendnik.png";
 import { Navigate, useLocation, useNavigate } from "react-router";
 import AudienceExperience from "./AudienceExperience.jsx";
 
@@ -344,7 +345,7 @@ function Photos() {
 
 const Logo = () => (
   <a href="#top" className="logo">
-    Arendnik
+    <img src={logo} alt="Arendnik" />
   </a>
 );
 const Store = ({ href, label }) => (

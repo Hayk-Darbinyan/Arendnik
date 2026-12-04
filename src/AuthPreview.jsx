@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import logo from './assets/arendnik.png'
 import { BrandText } from './components/audience/shared/BrandText.jsx'
+import { GranatCredit } from './components/audience/shared/GranatCredit.jsx'
 
 const PROPERTY_IMAGE = 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=85'
 
@@ -13,7 +15,7 @@ export default function AuthPreview() {
       <section className="auth-visual" aria-label="Arendnik property management">
         <img className="auth-photo" src={PROPERTY_IMAGE} alt="Modern apartment building" />
         <a className="auth-brand auth-brand-light" href="/" aria-label="Arendnik home">
-          Arendnik
+          <img src={logo} alt="Arendnik" />
         </a>
         <div className="auth-story">
           <span className="auth-kicker">PROPERTY MANAGEMENT</span>
@@ -26,7 +28,7 @@ export default function AuthPreview() {
       <section className="auth-main" aria-labelledby="auth-title">
         <div className="auth-form-wrap">
           <a className="auth-brand auth-brand-mobile" href="/" aria-label="Arendnik home">
-            Arendnik
+            <img src={logo} alt="Arendnik" />
           </a>
           <div className="auth-topline">
             <span><BrandText>{isSignup ? 'Already have an account?' : 'New to Arendnik?'}</BrandText></span>
@@ -89,6 +91,7 @@ export default function AuthPreview() {
           <span>Property management platform</span>
           <a href="/en/terms-of-use/">Terms of Service</a>
           <a href="/en/privacy/">Privacy Policy</a>
+          <GranatCredit lang="en" />
         </footer>
       </section>
     </main>

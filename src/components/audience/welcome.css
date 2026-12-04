@@ -46,7 +46,8 @@
   align-items: center;
   justify-content: space-between;
 }
-.wm-logo { color: var(--brand); font-size: 1.45rem; font-weight: 750; letter-spacing: -.05em; text-decoration: none; }
+.wm-logo { display: block; }
+.wm-logo img { width: 130px; height: auto; display: block; }
 .wm-top-right { display: flex; align-items: center; gap: 12px; }
 .wm-login {
   padding: 9px 20px;

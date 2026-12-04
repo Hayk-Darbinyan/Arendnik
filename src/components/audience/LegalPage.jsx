@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
+import logo from "../../assets/arendnik.png";
 import { LEGAL_LINKS } from "../../links.js";
+import { GranatCredit } from "./shared/GranatCredit.jsx";
 
 const LEGAL_COPY = {
   terms: {
@@ -341,9 +343,10 @@ function LegalFooter({ type, lang }) {
 
   return (
     <footer className="legal-footer">
-      <Link to="/">Arendnik</Link>
+      <Link to="/" className="legal-brand"><img src={logo} alt="Arendnik" /></Link>
       <Link to={otherLink[1]}>{otherLink[0]}</Link>
       <small>© Arendnik</small>
+      <GranatCredit lang={lang} />
     </footer>
   );
 }
@@ -366,7 +369,7 @@ export default function LegalPage({ type, lang = "hy" }) {
   return (
     <div className="legal-page">
       <header className="legal-header">
-        <Link className="legal-brand" to="/">Arendnik</Link>
+        <Link className="legal-brand" to="/"><img src={logo} alt="Arendnik" /></Link>
         <div className="legal-header-actions">
           <nav>
             <Link to="/">{lang === "en" ? "Home" : lang === "ru" ? "Главная" : "Գլխավոր էջ"}</Link>

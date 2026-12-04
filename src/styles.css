@@ -152,6 +152,12 @@ h3 {
     text-decoration: none;
 }
 
+.logo img {
+    display: block;
+    width: 130px;
+    height: auto;
+}
+
 .nav {
     display: flex;
     gap: 1.5rem;
@@ -2246,6 +2252,12 @@ h1 {
     text-decoration: none;
 }
 
+.legal-brand img {
+    display: block;
+    width: 130px;
+    height: auto;
+}
+
 .legal-header-actions {
     display: flex;
     align-items: center;
@@ -2345,8 +2357,38 @@ h1 {
 }
 
 .legal-footer small {
-    margin-left: auto;
     color: var(--mute);
+}
+
+.granat-credit {
+    color: var(--mute);
+    font-size: .82rem;
+}
+
+.granat-credit a {
+    color: #b23a55;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .18s ease, text-shadow .18s ease;
+}
+
+.granat-credit a:hover,
+.granat-credit a:focus-visible {
+    color: #d34f6c;
+    text-shadow: 0 0 7px rgba(211, 79, 108, .18);
+}
+
+.granat-credit a:active {
+    color: #922b43;
+}
+
+.ph-h .logo img {
+    width: 86px;
+}
+
+.phone-app-bar img {
+    width: 78px;
+    height: auto;
 }
 
 @media(max-width:720px) {
@@ -2616,11 +2658,10 @@ h1 {
     text-decoration: none
 }
 
-.auth-brand {
-    color: var(--blue);
-    font-size: 1.4rem;
-    font-weight: 750;
-    letter-spacing: -.05em;
+.auth-brand img {
+    display: block;
+    width: 130px;
+    height: auto;
 }
 
 .auth-brand-light {
@@ -4625,7 +4666,6 @@ h1 {
     padding-bottom: 20px;
 }
 
-.phone-app-brand { color: var(--blue); font-size: .82rem; letter-spacing: -.04em; }
 .phone-app-bar span { color: #8b93a8; font-size: .7rem; }
 
 .phone-greeting { display: grid; gap: 5px; margin-bottom: 16px; }
