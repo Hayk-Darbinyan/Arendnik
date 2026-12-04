@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import logo from "../../../assets/arendnik.png";
 import { BrandText } from "../shared/BrandText.jsx";
 
 const ANCHORS = ["", "about", "why", "tools", "how", "tenants", "app", "pricing"];
@@ -39,7 +38,7 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
         }}
       >
         <a href="#top" className="logo">
-          <img src={logo} alt="Arendnik" />
+          Arendnik
         </a>
         <button
           className="platform-back hide-m"

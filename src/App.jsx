@@ -344,7 +344,7 @@ function Photos() {
 
 const Logo = () => (
   <a href="#top" className="logo">
-    <img src={logo} alt="Arendnik" />
+    Arendnik
   </a>
 );
 const Store = ({ href, label }) => (

@@ -1,4 +1,3 @@
-import logo from "../../../assets/arendnik.png";
 import { BrandText } from "./BrandText.jsx";
 
 export const SYMBOLS = ["⌂", "▦", "◌", "✓"];
@@ -106,7 +105,7 @@ export function PhonePreview({ role, index }) {
       <div className="phone-speaker" />
       <div className="phone-screen">
         <div className="phone-app-bar">
-          <img src={logo} alt="" />
+          <b className="phone-app-brand">Arendnik</b>
           <span>•••</span>
         </div>
         <div className="phone-greeting">

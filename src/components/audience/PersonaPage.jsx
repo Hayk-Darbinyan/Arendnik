@@ -136,7 +136,7 @@ export function PersonaPage({ lang, index, onChoose, onLanguageChange }) {
       {contactOpen && <ContactFormModal copy={t.contactForm} onClose={() => setContactOpen(false)} />}
 
       {/* footer */}
-      <PersonaFooter source={source} isCommunity={index === 0} />
+      <PersonaFooter source={source} isCommunity={index === 0} lang={lang} />
     </div>
   );
 }

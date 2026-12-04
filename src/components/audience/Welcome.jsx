@@ -1,5 +1,4 @@
 import { useState } from "react";
-import logo from "../../assets/arendnik.png";
 import copy from "../../experiences.js";
 import { Ic } from "./shared/Icons.jsx";
 import { BrandText } from "./shared/BrandText.jsx";
@@ -108,7 +107,7 @@ export function Welcome({ lang, onChoose, onLanguageChange }) {
 
       <header className="wm-top">
         <a className="wm-logo" href="#top" aria-label="Arendnik">
-          <img src={logo} alt="Arendnik" />
+          Arendnik
         </a>
         <div className="wm-top-right">
           <LanguageControl lang={lang} onLanguageChange={onLanguageChange} />

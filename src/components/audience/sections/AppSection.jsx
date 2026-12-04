@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import logo from "../../../assets/arendnik.png";
 import { LINKS } from "../../../links.js";
 import { Ic } from "../shared/Icons.jsx";
 import { BrandText } from "../shared/BrandText.jsx";
@@ -22,7 +21,7 @@ export function PhoneDemo({ badges }) {
         <div className="notch" />
         <div className="ph-h">
           <a href="#top" className="logo">
-            <img src={logo} alt="Arendnik" />
+            Arendnik
           </a>
         </div>
         <div className="seg">

@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: space-between;
 }
-.wm-logo img { height: 34px; display: block; }
+.wm-logo { color: var(--brand); font-size: 1.45rem; font-weight: 750; letter-spacing: -.05em; text-decoration: none; }
 .wm-top-right { display: flex; align-items: center; gap: 12px; }
 .wm-login {
   padding: 9px 20px;
@@ -219,7 +219,6 @@
 /* responsive: progressively drop detail instead of scrolling */
 @media (max-height: 860px) {
   .wm-sub { display: none; }
-  .wm-logo img { height: 30px; }
   .wm-login { padding: 7px 16px; }
 }
 @media (max-height: 740px) {

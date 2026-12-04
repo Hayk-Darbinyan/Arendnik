@@ -6,3 +6,17 @@ export const LINKS = {
   tutorials: ['', '', '', '', '', '', '', '']
 }
 export const PHONE = '+374 55 888 984'
+export const LEGAL_LINKS = {
+  en: [
+    ['Terms of Service', '/en/terms-of-use/'],
+    ['Privacy Policy', '/en/privacy/'],
+  ],
+  hy: [
+    ['Օգտագործման պայմաններ', '/hy/terms-a/'],
+    ['Գաղտնիության քաղաքականություն', '/hy/privacy-a/'],
+  ],
+  ru: [
+    ['Условия использования', '/ru/terms-r/'],
+    ['Политика конфиденциальности', '/ru/privacy-r/'],
+  ],
+}
