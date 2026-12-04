@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import logo from "../../../assets/arendnik.png";
 import { BrandText } from "../shared/BrandText.jsx";
+import { LANGUAGE_LABELS } from "../shared/LanguageControl.jsx";
 
 const ANCHORS = ["", "about", "why", "tools", "how", "tenants", "app", "pricing"];
 const navLinks = [1, 3, 4, 5, 6, 7];
@@ -28,16 +29,7 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
 
   return (
     <header className="hd platform-hd persona-full-hd" ref={headRef}>
-      <div
-        className="w"
-        style={{
-          width: "min(1320px, 96%)",
-          display: "flex",
-          alignItems: "center",
-          gap: ".8rem",
-          height: "68px",
-        }}
-      >
+      <div className="w">
         <a href="#top" className="logo">
           <img src={logo} alt="Arendnik" />
         </a>
@@ -51,21 +43,11 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
         >
           <span aria-hidden="true">←</span> {t.changeRole}
         </button>
-        <nav
-          className="nav"
-          style={{
-            flex: 1,
-            justifyContent: "center",
-            gap: "clamp(.45rem,.85vw,.85rem)",
-            marginLeft: 0,
-            whiteSpace: "nowrap",
-          }}
-        >
+        <nav className="nav">
           {navLinks.filter((i) => !(isCommunity && i === 1)).map((i) => (
             <a
               key={i}
               href={"#" + ANCHORS[i]}
-              style={{ fontSize: ".8rem", whiteSpace: "nowrap" }}
             >
               <BrandText>{isCommunity && i === 5 ? source.residentNav : source.rooms[i]}</BrandText>
             </a>
@@ -79,7 +61,7 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
             aria-controls="persona-lang-menu"
             onClick={() => setLangOpen((o) => !o)}
           >
-            {lang.toUpperCase()}
+            {LANGUAGE_LABELS[lang]}
             <span className="lang-chevron" aria-hidden="true" />
           </button>
           <div className="lang-menu" id="persona-lang-menu" hidden={!langOpen}>
@@ -93,7 +75,7 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
                   setLangOpen(false);
                 }}
               >
-                {l.toUpperCase()}
+                {LANGUAGE_LABELS[l]}
               </button>
             ))}
           </div>

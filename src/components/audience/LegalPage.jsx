@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import logo from "../../assets/arendnik.png";
 import { LEGAL_LINKS } from "../../links.js";
 import { GranatCredit } from "./shared/GranatCredit.jsx";
+import { LANGUAGE_LABELS } from "./shared/LanguageControl.jsx";
 
 const LEGAL_COPY = {
   terms: {
@@ -384,7 +385,7 @@ export default function LegalPage({ type, lang = "hy" }) {
                 aria-pressed={language === lang}
                 onClick={() => changeLanguage(language)}
               >
-                {language.toUpperCase()}
+                {LANGUAGE_LABELS[language]}
               </button>
             ))}
           </div>
