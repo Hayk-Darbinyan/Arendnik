@@ -13,7 +13,7 @@ export function ToolPreview({ tools, ids, s, lang, inline = false }) {
         <span className="ib">
           <Ic n={TOOL_ICON[id]} />
         </span>
-        <b>{tools[id]}</b>
+        <b>{tools[s]}</b>
       </div>
       <div className="tpb" key={s}>
         <ToolContentPreview index={id} lang={lang} />
@@ -54,7 +54,7 @@ export function ToolsInteractive({ tools, ids = tools.map((_, i) => i), lang }) 
               <span className="ib">
                 <Ic n={TOOL_ICON[id]} />
               </span>
-              {tools[id]}
+              {tools[i]}
             </button>
             {i === s && <ToolPreview tools={tools} ids={ids} s={s} lang={lang} inline />}
           </div>
