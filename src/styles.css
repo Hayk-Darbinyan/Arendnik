@@ -2325,7 +2325,8 @@ h1 {
     margin: .75rem 0;
 }
 
-.legal-section ul {
+.legal-section ul,
+.legal-section ol {
     display: grid;
     gap: .55rem;
     margin: .8rem 0;

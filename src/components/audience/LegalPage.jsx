@@ -340,6 +340,91 @@ const RU_COPY = {
   },
 };
 
+// Account deletion instructions (required by the app stores). Reachable only by its URL: nothing on the site links to it.
+const ACCOUNT_DELETE_PATHS = { en: "/en/account-delete/", hy: "/hy/account-delete/", ru: "/ru/account-delete/" };
+const SUPPORT_EMAIL = "admin@arendnik.com";
+const ACCOUNT_DELETE_COPY = {
+  en: {
+    title: "Account Deletion Request",
+    sections: [
+      {
+        blocks: [
+          { p: "If you wish to have your account and associated data deleted, please follow these steps:" },
+          { ol: ["Click on the Profile Icon", "Click on My Account", "Scroll down and click on Delete Account", "Confirm Account Deletion"] },
+          { email: "If you have any issues with this process, please contact us directly at" },
+        ],
+      },
+      {
+        title: "What Happens When You Delete Your Account",
+        blocks: [
+          { p: "Upon the deletion of your account, the following data will be removed:" },
+          { ul: ["Your Profile Information", "All data and records associated with your activities within the app", "Any references or settings you've saved"] },
+          { p: "Please note that some information may be retained for legal reasons or legitimate business purposes to the extent permitted by law. For example:" },
+          { ul: ["Transaction records for financial auditing", "Aggregate non-personally identifiable data for statistical analysis"] },
+        ],
+      },
+    ],
+  },
+  hy: {
+    title: "Հաշվի ջնջման հայտ",
+    sections: [
+      {
+        blocks: [
+          { p: "Եթե ցանկանում եք ջնջել ձեր հաշիվը և դրա հետ կապված տվյալները, կատարեք հետևյալ քայլերը՝" },
+          { ol: ["Սեղմեք պրոֆիլի պատկերակի վրա", "Սեղմեք «Իմ հաշիվը»", "Թերթեք ներքև և սեղմեք «Ջնջել հաշիվը»", "Հաստատեք հաշվի ջնջումը"] },
+          { email: "Եթե այս գործընթացում խնդիրներ առաջանան, կապվեք անմիջապես մեզ հետ՝" },
+        ],
+      },
+      {
+        title: "Ինչ է տեղի ունենում հաշիվը ջնջելիս",
+        blocks: [
+          { p: "Հաշիվը ջնջելուց հետո կհեռացվեն հետևյալ տվյալները՝" },
+          { ul: ["Ձեր պրոֆիլի տվյալները", "Հավելվածում ձեր գործողությունների հետ կապված բոլոր տվյալներն ու գրառումները", "Ձեր պահպանած հղումներն ու կարգավորումները"] },
+          { p: "Նկատի ունեցեք, որ որոշ տեղեկություններ կարող են պահպանվել իրավական պատճառներով կամ օրինական բիզնես նպատակներով՝ օրենքով թույլատրված չափով։ Օրինակ՝" },
+          { ul: ["Գործարքների գրառումները՝ ֆինանսական աուդիտի համար", "Ամփոփ, անձը չնույնականացնող տվյալներ՝ վիճակագրական վերլուծության համար"] },
+        ],
+      },
+    ],
+  },
+  ru: {
+    title: "Запрос на удаление аккаунта",
+    sections: [
+      {
+        blocks: [
+          { p: "Если вы хотите удалить свой аккаунт и связанные с ним данные, выполните следующие шаги:" },
+          { ol: ["Нажмите на значок профиля", "Нажмите «Мой аккаунт»", "Прокрутите вниз и нажмите «Удалить аккаунт»", "Подтвердите удаление аккаунта"] },
+          { email: "Если у вас возникнут трудности, свяжитесь с нами напрямую:" },
+        ],
+      },
+      {
+        title: "Что происходит при удалении аккаунта",
+        blocks: [
+          { p: "После удаления аккаунта будут удалены следующие данные:" },
+          { ul: ["Информация вашего профиля", "Все данные и записи, связанные с вашими действиями в приложении", "Сохранённые вами ссылки и настройки"] },
+          { p: "Обратите внимание, что некоторая информация может сохраняться по юридическим причинам или в законных деловых целях в пределах, допустимых законом. Например:" },
+          { ul: ["Записи о транзакциях для финансового аудита", "Обобщённые обезличенные данные для статистического анализа"] },
+        ],
+      },
+    ],
+  },
+};
+
+const pagePath = (type, lang) =>
+  type === "accountDelete" ? ACCOUNT_DELETE_PATHS[lang] : LEGAL_LINKS[lang][type === "terms" ? 0 : 1][1];
+
+const pageCopy = (type, lang) =>
+  type === "accountDelete"
+    ? ACCOUNT_DELETE_COPY[lang]
+    : (lang === "en" ? EN_COPY : lang === "ru" ? RU_COPY : LEGAL_COPY)[type];
+
+function Block({ block }) {
+  if (block.p) return <p>{block.p}</p>;
+  if (block.ul) return <ul>{block.ul.map((item) => <li key={item}>{item}</li>)}</ul>;
+  if (block.ol) return <ol>{block.ol.map((item) => <li key={item}>{item}</li>)}</ol>;
+  if (block.email) return <p>{block.email} <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>;
+  return null;
+}
+
 function LegalFooter({ type, lang }) {
   const otherLink = LEGAL_LINKS[lang][type === "terms" ? 1 : 0];
 
@@ -355,18 +440,20 @@ function LegalFooter({ type, lang }) {
 
 export default function LegalPage({ type, lang = "hy" }) {
   const navigate = useNavigate();
-  const page = (lang === "en" ? EN_COPY : lang === "ru" ? RU_COPY : LEGAL_COPY)[type];
+  const page = pageCopy(type, lang);
   const otherLink = LEGAL_LINKS[lang][type === "terms" ? 1 : 0];
 
   const changeLanguage = (nextLang) => {
     localStorage.setItem("lang", nextLang);
-    navigate(LEGAL_LINKS[nextLang][type === "terms" ? 0 : 1][1]);
+    navigate(pagePath(type, nextLang));
   };
 
   useEffect(() => {
-    const index = type === "terms" ? 0 : 1;
-    const alternates = Object.fromEntries(LANGS.map((l) => [l, SITE + LEGAL_LINKS[l][index][1]]));
-    const firstText = page.sections.find((section) => section.paragraphs?.length)?.paragraphs[0] || page.title;
+    const alternates = Object.fromEntries(LANGS.map((l) => [l, SITE + pagePath(type, l)]));
+    const firstText =
+      page.sections.find((section) => section.paragraphs?.length)?.paragraphs[0] ||
+      page.sections[0]?.blocks?.find((block) => block.p)?.p ||
+      page.title;
     const title = page.title.charAt(0) + page.title.slice(1).toLowerCase();
     applySeo({
       lang,
@@ -403,9 +490,10 @@ export default function LegalPage({ type, lang = "hy" }) {
       </header>
       <main className="legal-content">
         <h1>{page.title}</h1>
-        {page.sections.map((section) => (
-          <section className="legal-section" key={section.title}>
-            <h2>{section.title}</h2>
+        {page.sections.map((section, index) => (
+          <section className="legal-section" key={section.title || index}>
+            {section.title && <h2>{section.title}</h2>}
+            {section.blocks?.map((block, i) => <Block key={i} block={block} />)}
             {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             {section.items && (
               <ul>

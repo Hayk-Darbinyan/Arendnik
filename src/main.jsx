@@ -22,6 +22,9 @@ createRoot(document.getElementById('root')).render(
 				<Route path="/en/privacy" element={<LegalPage type="privacy" lang="en" />} />
 				<Route path="/ru/terms-r" element={<LegalPage type="terms" lang="ru" />} />
 				<Route path="/ru/privacy-r" element={<LegalPage type="privacy" lang="ru" />} />
+				<Route path="/en/account-delete" element={<LegalPage type="accountDelete" lang="en" />} />
+				<Route path="/hy/account-delete" element={<LegalPage type="accountDelete" lang="hy" />} />
+				<Route path="/ru/account-delete" element={<LegalPage type="accountDelete" lang="ru" />} />
 				<Route path="*" element={<Navigate to="/" replace />} />
 			</Routes>
 		</BrowserRouter>

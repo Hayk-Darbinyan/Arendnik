@@ -27,7 +27,7 @@ RewriteRule ^hy/pricing-a/?$ /landlord?lang=hy [R=301,L]
 RewriteRule ^ru/pricing-r/?$ /landlord?lang=ru [R=301,L]
 
 # Legal pages keep their old addresses; add the trailing slash used in canonical links.
-RewriteRule ^(hy/terms-a|hy/privacy-a|en/terms-of-use|en/privacy|ru/terms-r|ru/privacy-r)$ /$1/ [R=301,L]
+RewriteRule ^(hy/terms-a|hy/privacy-a|en/terms-of-use|en/privacy|ru/terms-r|ru/privacy-r|en/account-delete|hy/account-delete|ru/account-delete)$ /$1/ [R=301,L]
 
 # Earlier routes of the new site.
 RewriteRule ^broker/?$ /landlord [R=301,L]
