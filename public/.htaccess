@@ -31,10 +31,11 @@ RewriteRule ^(hy/terms-a|hy/privacy-a|en/terms-of-use|en/privacy|ru/terms-r|ru/p
 
 # Earlier routes of the new site.
 RewriteRule ^broker/?$ /landlord [R=301,L]
-RewriteRule ^platform/community/?$ /community [R=301,L]
+RewriteRule ^community/?$ /condominium [R=301,L]
+RewriteRule ^platform/community/?$ /condominium [R=301,L]
 RewriteRule ^platform/(landlord|broker)/?$ /landlord [R=301,L]
 RewriteRule ^platform/tenant/?$ / [R=301,L]
-RewriteRule ^(community|landlord)/$ /$1 [R=301,L]
+RewriteRule ^(condominium|landlord)/$ /$1 [R=301,L]
 
 # --- SPA fallback ----------------------------------------------------------
 # Real files and folders (assets, api/contact.php, sitemap.xml...) are served as they are;

@@ -10,7 +10,7 @@ export const PAGE_META = {
       "Arendnik — property management platform",
       "Arendnik is a property management platform for landlords and condominiums: payments, tenants, lease agreements, maintenance requests and reports in one app.",
     ],
-    "/community": [
+    "/condominium": [
       "Condominium management software | Arendnik",
       "Manage your condominium with Arendnik: residents, payments, maintenance requests, tasks and notifications in one platform.",
     ],
@@ -24,7 +24,7 @@ export const PAGE_META = {
       "Arendnik — անշարժ գույքի կառավարման հարթակ",
       "Arendnik-ը անշարժ գույքի կառավարման հարթակ է վարձատուների և համատիրությունների համար․ վճարումներ, վարձակալներ, պայմանագրեր, սպասարկման հայտեր և հաշվետվություններ մեկ հավելվածում։",
     ],
-    "/community": [
+    "/condominium": [
       "Համատիրության կառավարման համակարգ | Arendnik",
       "Կառավարեք համատիրությունը Arendnik-ով․ բնակիչներ, վճարումներ, սպասարկման հայտեր, առաջադրանքներ և ծանուցումներ մեկ հարթակում։",
     ],
@@ -38,7 +38,7 @@ export const PAGE_META = {
       "Arendnik — платформа управления недвижимостью",
       "Arendnik — платформа управления недвижимостью для арендодателей и кондоминиумов: платежи, арендаторы, договоры, заявки на обслуживание и отчёты в одном приложении.",
     ],
-    "/community": [
+    "/condominium": [
       "Система управления кондоминиумом | Arendnik",
       "Управляйте кондоминиумом с Arendnik: жители, платежи, заявки на обслуживание, задачи и уведомления на одной платформе.",
     ],

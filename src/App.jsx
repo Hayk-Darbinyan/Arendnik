@@ -589,7 +589,7 @@ export default function App() {
   const [lang, setLang] = useState(initialLang);
   const location = useLocation();
   const navigate = useNavigate();
-  const rolePaths = ["/community", "/landlord"];
+  const rolePaths = ["/condominium", "/landlord"];
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
 
   useEffect(() => {
@@ -624,11 +624,12 @@ export default function App() {
   // Redirect legacy /platform/* routes
   const platformMatch = pathname.match(/^\/platform\/(community|broker|landlord|tenant)$/);
   if (platformMatch) {
-    const audiencePath = platformMatch[1] === "community" ? "/community" : platformMatch[1] === "tenant" ? "/" : "/landlord";
+    const audiencePath = platformMatch[1] === "community" ? "/condominium" : platformMatch[1] === "tenant" ? "/" : "/landlord";
     return <Navigate to={audiencePath} replace />;
   }
 
   if (pathname === "/broker") return <Navigate to="/landlord" replace />;
+  if (pathname === "/community") return <Navigate to={"/condominium" + location.search} replace />;
 
   const routeRole = rolePaths.indexOf(pathname);
   const role = pathname === "/" ? null : routeRole;
