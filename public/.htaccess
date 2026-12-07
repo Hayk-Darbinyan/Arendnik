@@ -1,0 +1,67 @@
+# Arendnik — Apache config for the static SPA (Vite build in public_html).
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# --- HTTPS and canonical host ---------------------------------------------
+# The site sits behind Cloudflare: check the visitor's scheme from X-Forwarded-Proto,
+# not %{HTTPS}, so there is no redirect loop whatever Cloudflare's SSL mode is.
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^ https://arendnik.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.arendnik\.com$ [NC]
+RewriteRule ^ https://arendnik.com%{REQUEST_URI} [R=301,L]
+
+# --- Old site (Sitejet) URLs -> new pages, 301 --------------------------------
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^en/?$ / [R=301,L,QSD]
+RewriteRule ^hy/?$ /?lang=hy [R=301,L]
+RewriteRule ^ru/?$ /?lang=ru [R=301,L]
+RewriteRule ^en/(contact|new-page)/?$ / [R=301,L,QSD]
+RewriteRule ^hy/contact-a/?$ /?lang=hy [R=301,L]
+RewriteRule ^ru/contact-r/?$ /?lang=ru [R=301,L]
+RewriteRule ^en/pricing/?$ /landlord [R=301,L,QSD]
+RewriteRule ^hy/pricing-a/?$ /landlord?lang=hy [R=301,L]
+RewriteRule ^ru/pricing-r/?$ /landlord?lang=ru [R=301,L]
+
+# Legal pages keep their old addresses; add the trailing slash used in canonical links.
+RewriteRule ^(hy/terms-a|hy/privacy-a|en/terms-of-use|en/privacy|ru/terms-r|ru/privacy-r)$ /$1/ [R=301,L]
+
+# Earlier routes of the new site.
+RewriteRule ^broker/?$ /landlord [R=301,L]
+RewriteRule ^platform/community/?$ /community [R=301,L]
+RewriteRule ^platform/(landlord|broker)/?$ /landlord [R=301,L]
+RewriteRule ^platform/tenant/?$ / [R=301,L]
+RewriteRule ^(community|landlord)/$ /$1 [R=301,L]
+
+# --- SPA fallback ----------------------------------------------------------
+# Real files and folders (assets, api/contact.php, sitemap.xml...) are served as they are;
+# every other path goes to index.html and React Router renders it.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]
+</IfModule>
+
+# --- Compression -------------------------------------------------------------
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# --- Caching -----------------------------------------------------------------
+<IfModule mod_headers.c>
+# Vite puts content hashes in /assets/* file names, so they can be cached for a year.
+<If "%{REQUEST_URI} =~ m#^/assets/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+<FilesMatch "\.(html)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(png|ico|xml|txt)$">
+Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

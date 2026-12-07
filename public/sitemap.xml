@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://arendnik.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/?lang=hy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/community</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/community"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/community?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/community?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/community"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/community?lang=hy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/community"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/community?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/community?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/community"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/community?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/community"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/community?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/community?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/community"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/landlord</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/landlord"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/landlord?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/landlord?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/landlord"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/landlord?lang=hy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/landlord"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/landlord?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/landlord?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/landlord"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/landlord?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/landlord"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/landlord?lang=hy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/landlord?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/landlord"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/en/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/en/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/hy/terms-a/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/ru/terms-r/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/en/terms-of-use/"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/hy/terms-a/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/en/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/hy/terms-a/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/ru/terms-r/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/en/terms-of-use/"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/ru/terms-r/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/en/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/hy/terms-a/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/ru/terms-r/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/en/terms-of-use/"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/hy/privacy-a/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/ru/privacy-r/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/hy/privacy-a/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/hy/privacy-a/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/ru/privacy-r/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://arendnik.com/ru/privacy-r/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arendnik.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arendnik.com/hy/privacy-a/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arendnik.com/ru/privacy-r/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arendnik.com/en/privacy/"/>
+  </url>
+</urlset>

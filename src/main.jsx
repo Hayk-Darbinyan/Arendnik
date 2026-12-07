@@ -6,6 +6,7 @@ import LegalPage from './components/audience/LegalPage.jsx'
 import './styles.css'
 
 const isAuthPreview = window.location.pathname.replace(/\/$/, '') === '/auth-preview'
+if (isAuthPreview) document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow"/>')
 createRoot(document.getElementById('root')).render(
 	isAuthPreview ? <AuthPreview /> : (
 		<BrowserRouter>

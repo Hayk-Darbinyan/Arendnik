@@ -1,8 +1,42 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const ENDPOINT = "/api/contact.php";
+const HONEYPOT_STYLE = { position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" };
 
 export function ContactForm({ copy }) {
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+
+  const submit = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    setStatus("sending");
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...fields,
+          lang: document.documentElement.lang,
+          page: window.location.pathname,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || response.status);
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const note = { sending: copy.sendingNote, sent: copy.sentNote, error: copy.errorNote }[status];
+
   return (
-    <form className="contact-form" onSubmit={(event) => event.preventDefault()}>
+    <form className="contact-form" onSubmit={submit}>
+      <div style={HONEYPOT_STYLE} aria-hidden="true">
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="contact-form-fields">
         <label>
           <span>{copy.firstName}</span>
@@ -21,10 +55,12 @@ export function ContactForm({ copy }) {
           <input type="tel" name="phone" autoComplete="tel" required />
         </label>
       </div>
-      <button className="btn contact-form-submit" type="submit" disabled>
+      <button className="btn contact-form-submit" type="submit" disabled={status === "sending"}>
         {copy.submit}
       </button>
-      <p className="contact-form-note">{copy.disabledNote}</p>
+      {note && (
+        <p className="contact-form-note" role="status" aria-live="polite">{note}</p>
+      )}
     </form>
   );
 }

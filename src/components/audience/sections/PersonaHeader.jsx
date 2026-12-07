@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import logo from "../../../assets/arendnik.png";
 import { BrandText } from "../shared/BrandText.jsx";
 import { LANGUAGE_LABELS } from "../shared/LanguageControl.jsx";
+import { PORTAL_LOGIN } from "../../../links.js";
 
 const ANCHORS = ["", "about", "why", "tools", "how", "tenants", "app", "pricing"];
 const navLinks = [1, 3, 4, 5, 6, 7];
@@ -80,7 +81,7 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
             ))}
           </div>
         </div>
-        <a className="btn sm hide-m" href="https://portal.arendnik.com/">
+        <a className="btn sm hide-m" href={PORTAL_LOGIN}>
           {source.login}
         </a>
         <button
@@ -110,7 +111,7 @@ export function PersonaHeader({ lang, source, t, isCommunity, onChoose, onLangua
         >
           <span aria-hidden="true">←</span> {t.changeRole}
         </button>
-        <a href="https://portal.arendnik.com/" onClick={() => setOpen(false)}>
+        <a href={PORTAL_LOGIN} onClick={() => setOpen(false)}>
           {source.login}
         </a>
       </div>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import logo from "../../assets/arendnik.png";
 import { LEGAL_LINKS } from "../../links.js";
+import { LANGS, SITE, applySeo } from "../../seo.js";
 import { GranatCredit } from "./shared/GranatCredit.jsx";
 import { LANGUAGE_LABELS } from "./shared/LanguageControl.jsx";
 
@@ -363,9 +364,18 @@ export default function LegalPage({ type, lang = "hy" }) {
   };
 
   useEffect(() => {
-    document.title = `${page.title} | Arendnik`;
-    document.documentElement.lang = lang;
-  }, [lang, page.title]);
+    const index = type === "terms" ? 0 : 1;
+    const alternates = Object.fromEntries(LANGS.map((l) => [l, SITE + LEGAL_LINKS[l][index][1]]));
+    const firstText = page.sections.find((section) => section.paragraphs?.length)?.paragraphs[0] || page.title;
+    const title = page.title.charAt(0) + page.title.slice(1).toLowerCase();
+    applySeo({
+      lang,
+      title: `${title} | Arendnik`,
+      description: firstText.length > 160 ? firstText.slice(0, 157).trimEnd() + "…" : firstText,
+      canonical: alternates[lang],
+      alternates,
+    });
+  }, [lang, page, type]);
 
   return (
     <div className="legal-page">

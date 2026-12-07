@@ -1,5 +1,6 @@
 import { Ic } from "../shared/Icons.jsx";
 import { ContactForm } from "../shared/ContactForm.jsx";
+import { PORTAL_LOGIN } from "../../../links.js";
 
 export function PricingSection({ source, isCommunity, contactCopy }) {
   return (
@@ -17,10 +18,11 @@ export function PricingSection({ source, isCommunity, contactCopy }) {
         ) : (
           <div className="pcs">
             {source.price.map(([tag, big, per, sub, note, incl], i) => (
-              <article
+              <a
                 key={i}
+                href={PORTAL_LOGIN}
                 className={"pc rv" + (i === 1 ? " hot" : "")}
-                style={{ "--i": i }}
+                style={{ "--i": i, textDecoration: "none" }}
               >
                 <small>{tag}</small>
                 <b>{big}</b>
@@ -37,7 +39,7 @@ export function PricingSection({ source, isCommunity, contactCopy }) {
                     ))}
                   </ul>
                 )}
-              </article>
+              </a>
             ))}
           </div>
         )}

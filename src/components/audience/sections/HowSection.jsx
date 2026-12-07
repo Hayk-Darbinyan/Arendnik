@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { LINKS } from "../../../links.js";
 import { Ic } from "../shared/Icons.jsx";
 import { BrandText } from "../shared/BrandText.jsx";
 
-export function HowItWorks({ steps, howT, watch }) {
+export function HowItWorks({ steps, howT, watch, tutorials = [] }) {
   const [a, setA] = useState(0);
   const [shown, setShown] = useState(() => new Set());
   const refs = useRef([]);
@@ -65,10 +64,10 @@ export function HowItWorks({ steps, howT, watch }) {
             <div>
               <h3><BrandText>{h}</BrandText></h3>
               <p><BrandText>{p}</BrandText></p>
-              {LINKS.tutorials[i] && (
+              {tutorials[i] && (
                 <a
                   className="lnk"
-                  href={LINKS.tutorials[i]}
+                  href={tutorials[i]}
                   target="_blank"
                   rel="noopener"
                 >
@@ -83,7 +82,7 @@ export function HowItWorks({ steps, howT, watch }) {
   );
 }
 
-export function HowSection({ source }) {
+export function HowSection({ source, tutorials }) {
   return (
     <section className="sec tint" id="how">
       <div className="w">
@@ -91,6 +90,7 @@ export function HowSection({ source }) {
           steps={source.steps}
           howT={source.howT}
           watch={source.watch}
+          tutorials={tutorials}
         />
       </div>
     </section>

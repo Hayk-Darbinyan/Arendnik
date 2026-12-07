@@ -2,6 +2,14 @@
 import logo from "./assets/arendnik.png";
 import { Navigate, useLocation, useNavigate } from "react-router";
 import AudienceExperience from "./AudienceExperience.jsx";
+import { LANGS, PAGE_META, applySeo, langUrl } from "./seo.js";
+
+function initialLang() {
+  const fromUrl = new URLSearchParams(window.location.search).get("lang");
+  if (LANGS.includes(fromUrl)) return fromUrl;
+  const saved = localStorage.getItem("lang");
+  return LANGS.includes(saved) ? saved : "en";
+}
 
 
 const img = (id, w = 900) =>
@@ -578,7 +586,7 @@ function PhoneDemo({ t }) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState(() => localStorage.getItem("lang") || "en");
+  const [lang, setLang] = useState(initialLang);
   const location = useLocation();
   const navigate = useNavigate();
   const rolePaths = ["/community", "/landlord"];
@@ -588,6 +596,30 @@ export default function App() {
     localStorage.setItem("lang", lang);
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // Keep ?lang= in the URL in step with the chosen language and update <head> for search engines.
+  useEffect(() => {
+    const meta = PAGE_META[lang][pathname];
+    if (!meta) return;
+    const params = new URLSearchParams(location.search);
+    const wanted = lang === "en" ? null : lang;
+    if (params.get("lang") !== wanted) {
+      if (wanted) params.set("lang", wanted);
+      else params.delete("lang");
+      const search = params.toString();
+      navigate(
+        { pathname: location.pathname, search: search ? `?${search}` : "", hash: location.hash },
+        { replace: true },
+      );
+    }
+    applySeo({
+      lang,
+      title: meta[0],
+      description: meta[1],
+      canonical: langUrl(pathname, lang),
+      alternates: Object.fromEntries(LANGS.map((l) => [l, langUrl(pathname, l)])),
+    });
+  }, [lang, pathname, location.pathname, location.search, location.hash, navigate]);
 
   // Redirect legacy /platform/* routes
   const platformMatch = pathname.match(/^\/platform\/(community|broker|landlord|tenant)$/);

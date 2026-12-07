@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import copy from "../../experiences.js";
 import T from "../../i18n.js";
-import { PHONE } from "../../links.js";
+import { PHONE, tutorialLinks } from "../../links.js";
 
 import { AboutSection } from "./sections/AboutSection.jsx";
 import { AppSection } from "./sections/AppSection.jsx";
@@ -112,7 +112,7 @@ export function PersonaPage({ lang, index, onChoose, onLanguageChange }) {
         <ToolsSection source={audienceSource} lang={lang} />
 
         {/* ── HOW IT WORKS ── */}
-        <HowSection source={audienceSource} />
+        <HowSection source={audienceSource} tutorials={tutorialLinks(index === 0 ? "community" : "landlord", lang)} />
 
         {/* ── TENANTS SECTION ── */}
         <TenantsSection source={audienceSource} />

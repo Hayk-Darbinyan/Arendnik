@@ -4,3 +4,4 @@ dist
 server/leads.jsonl
 .DS_Store
 Arendnik commetns/
+arendnik-dist-*.zip

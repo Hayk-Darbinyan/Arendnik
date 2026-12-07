@@ -5,6 +5,7 @@ import { Ic } from "./shared/Icons.jsx";
 import { BrandText } from "./shared/BrandText.jsx";
 import { LanguageControl } from "./shared/LanguageControl.jsx";
 import "./welcome.css";
+import { PORTAL_LOGIN } from "../../links.js";
 
 /* ════════════════════════════════════════════════════════
    ILLUSTRATED SCENES — little neighbourhoods whose windows
@@ -112,7 +113,7 @@ export function Welcome({ lang, onChoose, onLanguageChange }) {
         </a>
         <div className="wm-top-right">
           <LanguageControl lang={lang} onLanguageChange={onLanguageChange} />
-          <a className="wm-login" href="https://portal.arendnik.com/">
+          <a className="wm-login" href={PORTAL_LOGIN}>
             {copy[lang].login || tr("Մուտք", "Войти", "Log in")}
           </a>
         </div>
